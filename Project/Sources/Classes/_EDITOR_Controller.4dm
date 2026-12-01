@@ -372,10 +372,12 @@ Function update()
 		: ($defered=This:C1470.DISPLAY_FILE)
 			
 			This:C1470.form.callMeBack(Null:C1517; "_DISPLAY_FILE")
+			
 			// ……………………………………………………………………………………………………
 		: ($defered=This:C1470.LOAD_STRINGS)
 			
 			This:C1470.form.callMeBack(Null:C1517; "_LOAD_STRINGS")
+			
 			// ……………………………………………………………………………………………………
 	End case 
 	
@@ -1093,7 +1095,7 @@ Function doNewGroup()
 	
 	If (This:C1470.current=Null:C1517)
 		
-		return  // No file displayed
+		return   // No file displayed
 		
 	End if 
 	
@@ -1130,7 +1132,7 @@ Function doNewString()
 	
 	If (This:C1470.current=Null:C1517)
 		
-		return  // No file displayed
+		return   // No file displayed
 		
 	End if 
 	
@@ -1152,7 +1154,7 @@ Function doNewString()
 	
 	If ($target=Null:C1517)
 		
-		return  // No group to add the string to (no current item, or its group was not found)
+		return   // No group to add the string to (no current item, or its group was not found)
 		
 	End if 
 	
@@ -1320,7 +1322,7 @@ Function doRenameFile($file : 4D:C1709.File; $newName : Text) : Object
 	For each ($suffix; [This:C1470.Editor.FILE_EXTENSION; ".xliff"])
 		
 		If (Length:C16($newName)>=Length:C16($suffix))\
-			 && (Compare strings(Substring:C12($newName; Length:C16($newName)-Length:C16($suffix)+1); $suffix; sk case insensitive)=0)
+			 && (Compare strings:C1756(Substring:C12($newName; Length:C16($newName)-Length:C16($suffix)+1); $suffix; sk case insensitive:K86:6)=0)
 			
 			$newName:=Substring:C12($newName; 1; Length:C16($newName)-Length:C16($suffix))
 			
@@ -1342,7 +1344,7 @@ Function doRenameFile($file : 4D:C1709.File; $newName : Text) : Object
 		
 	End if 
 	
-	If (Compare strings($newName; $file.name; sk char codes)=0)
+	If (Compare strings:C1756($newName; $file.name; sk char codes:K86:5)=0)
 		
 		$result.success:=True:C214  // Same name: nothing to do
 		return $result
@@ -1385,8 +1387,8 @@ Function doRenameFile($file : 4D:C1709.File; $newName : Text) : Object
 		
 		For each ($other; $step.to.parent.files())
 			
-			If (Compare strings:C1756($other.fullName; $step.to.fullName; sk case insensitive)=0)\
-				 && (Compare strings:C1756($other.fullName; $step.from.fullName; sk char codes)#0)
+			If (Compare strings:C1756($other.fullName; $step.to.fullName; sk case insensitive:K86:6)=0)\
+				 && (Compare strings:C1756($other.fullName; $step.from.fullName; sk char codes:K86:5)#0)
 				
 				$result.errors.push($other.path)
 				$result.existing.push($other.parent.fullName+"/"+$other.fullName)
@@ -1481,7 +1483,7 @@ Function _renameFile($file : 4D:C1709.File; $fullName : Text) : 4D:C1709.File
 	
 	var $renamed; $temp : 4D:C1709.File
 	
-	If (Compare strings:C1756($file.fullName; $fullName; sk case insensitive)=0)
+	If (Compare strings:C1756($file.fullName; $fullName; sk case insensitive:K86:6)=0)
 		
 		$temp:=Try($file.rename($file.name+" ("+Generate UUID:C1066+")"+$file.extension))
 		
@@ -1573,7 +1575,7 @@ Function doDeleteString($confirm : Boolean)
 				// By its name (exact case), else absent from this language: nothing to delete
 				For each ($localized; $xliff.groups)
 					
-					If (Compare strings:C1756(String:C10($localized.resname); String:C10($target.resname); sk char codes)=0)
+					If (Compare strings:C1756(String:C10($localized.resname); String:C10($target.resname); sk char codes:K86:5)=0)
 						
 						$group:=$localized
 						
@@ -1636,7 +1638,7 @@ Function doDeleteString($confirm : Boolean)
 		
 		If ($row=0)
 			
-			return  // Not in the list
+			return   // Not in the list
 			
 		End if 
 		
@@ -1993,14 +1995,14 @@ Function doSelectGroup($row : Integer; $e : cs:C1710.ui.evt; $keepFocus : Boolea
 	// Name of the object that has the focus in the editor form
 Function _focusedObject() : Text
 	
-	return OBJECT Get name:C1087(Object with focus)
+	return OBJECT Get name:C1087(Object with focus:K67:3)
 	
 	// === === === === === === === === === === === === === === === === === === === === === === === ===
 Function doSelectUnit($row : Integer)
 	
 	If ($row<1)
 		
-		return  // Row not found
+		return   // Row not found
 		
 	End if 
 	
@@ -2303,7 +2305,7 @@ Function isResnameTaken($string : Object; $xliff : cs:C1710.Xliff) : Boolean
 	For each ($other; $others)
 		
 		If ($other#$string)\
-			 && (Compare strings(String:C10($other.resname); String:C10($string.resname); sk case insensitive+sk diacritic insensitive)=0)\
+			 && (Compare strings:C1756(String:C10($other.resname); String:C10($string.resname); sk case insensitive:K86:6+sk diacritic insensitive:K86:7)=0)\
 			 && ($isGroup || (String:C10($other.attributes["d4:includeIf"])=String:C10($string.attributes["d4:includeIf"])))
 			
 			return True:C214
@@ -2326,7 +2328,7 @@ Function parentGroup($unit : Object) : Object
 	var $group : Object
 	For each ($group; This:C1470.current.groups)
 		
-		If (Compare strings(String:C10($group.xpath); $xpath; sk char codes)=0)
+		If (Compare strings:C1756(String:C10($group.xpath); $xpath; sk char codes:K86:5)=0)
 			
 			return $group
 			
@@ -2780,7 +2782,7 @@ Function _HIGHLIGHTING_DUPLICATES($data : Object)
 			
 		End if 
 		
-		$buckets[$key].push($unit)
+		$buckets[$key].push($unit)  //.orderBy("resname")
 		
 	End for each 
 	
@@ -2799,7 +2801,7 @@ Function _HIGHLIGHTING_DUPLICATES($data : Object)
 				$other:=$bucket[$j]
 				
 				If (String:C10($unit.attributes["d4:includeIf"])=String:C10($other.attributes["d4:includeIf"]))\
-					 && (Compare strings(String:C10($unit.resname); String:C10($other.resname); sk case insensitive+sk diacritic insensitive)=0)
+					 && (Compare strings:C1756(String:C10($unit.resname); String:C10($other.resname); sk char codes:K86:5)=0)
 					
 					$unit.duplicateResname:=True:C214
 					$other.duplicateResname:=True:C214
@@ -2823,7 +2825,7 @@ Function _HIGHLIGHTING_DUPLICATES($data : Object)
 		
 		For ($j; $i+1; This:C1470.current.groups.length-1)
 			
-			If (Compare strings(String:C10(This:C1470.current.groups[$i].resname); String:C10(This:C1470.current.groups[$j].resname); sk case insensitive+sk diacritic insensitive)=0)
+			If (Compare strings:C1756(String:C10(This:C1470.current.groups[$i].resname); String:C10(This:C1470.current.groups[$j].resname); sk case insensitive:K86:6+sk diacritic insensitive:K86:7)=0)
 				
 				This:C1470.current.groups[$i].duplicateResname:=True:C214
 				This:C1470.current.groups[$j].duplicateResname:=True:C214
@@ -2974,7 +2976,7 @@ Function _UPDATE_RESNAME($context : Object)
 			var $g : cs:C1710.XliffGroup
 			For each ($g; $xliff.groups)
 				
-				If ($group=Null:C1517) && (Compare strings(String:C10($g.resname); $target.previous; sk char codes)=0)
+				If ($group=Null:C1517) && (Compare strings:C1756(String:C10($g.resname); $target.previous; sk char codes:K86:5)=0)
 					
 					$group:=$g
 					
@@ -3005,7 +3007,7 @@ Function _UPDATE_RESNAME($context : Object)
 		var $i : Integer
 		For ($i; 1; Size of array:C274(This:C1470.groupPtr->))
 			
-			If (Compare strings((This:C1470.groupPtr)->{$i}; $target.previous; sk char codes)=0)
+			If (Compare strings:C1756((This:C1470.groupPtr)->{$i}; $target.previous; sk char codes:K86:5)=0)
 				
 				(This:C1470.groupPtr)->{$i}:=$target.resname
 				
@@ -3031,7 +3033,7 @@ Function _UPDATE_RESNAME($context : Object)
 		$row:=-1
 		For ($i; 1; Size of array:C274(This:C1470.groupPtr->))
 			
-			If ($row=-1) && (Compare strings((This:C1470.groupPtr)->{$i}; $target.resname; sk char codes)=0)
+			If ($row=-1) && (Compare strings:C1756((This:C1470.groupPtr)->{$i}; $target.resname; sk char codes:K86:5)=0)
 				
 				$row:=$i
 				

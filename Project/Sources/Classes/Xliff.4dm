@@ -99,7 +99,7 @@ Function groupWithXpath($xpath : Text) : cs:C1710.XliffGroup
 	var $group : cs:C1710.XliffGroup
 	For each ($group; This:C1470.groups)
 		
-		If (Compare strings:C1756(String:C10($group.xpath); $xpath; sk char codes)=0)
+		If (Compare strings:C1756(String:C10($group.xpath); $xpath; sk char codes:K86:5)=0)
 			
 			return $group
 			
@@ -490,8 +490,8 @@ Function parse() : cs:C1710.Xliff
 	
 	This:C1470.groups:=This:C1470.groups.orderBy("resname")
 	
-	This:C1470.duplicateID:=Not:C34(This:C1470.allUnits.extract("id").orderBy().equal(This:C1470.allUnits.distinct("id"; ck diacritical:K85:3); ck diacritical:K85:3))
-	This:C1470.duplicateResname:=Not:C34(This:C1470.allUnits.extract("resname").orderBy().equal(This:C1470.allUnits.distinct("resname"; ck diacritical:K85:3); ck diacritical:K85:3))
+	This:C1470.duplicateID:=Bool:C1537(This:C1470.allUnits.distinct("id"; ck diacritical:K85:3))
+	This:C1470.duplicateResname:=Bool:C1537(This:C1470.allUnits.distinct("resname"; ck diacritical:K85:3))
 	
 	return This:C1470
 	
@@ -851,7 +851,7 @@ Function _homonym($homonyms : Object; $refIDs : Object; $unit : Object; $groupRe
 		var $candidate : Object:=$candidates[$i]
 		var $id : Text:=String:C10($candidate.id)
 		
-		If (Compare strings:C1756($id; String:C10($unit.id); sk char codes)#0)\
+		If (Compare strings:C1756($id; String:C10($unit.id); sk char codes:K86:5)#0)\
 			 && ((Length:C16($id)=0) || ($refIDs[$id]=Null:C1517))
 			
 			$candidates.remove($i)
@@ -953,3 +953,4 @@ Function _child($item; $element : Text) : Text
 Function _convert($textValue : Text)->$value
 	
 	$value:=$textValue
+	
