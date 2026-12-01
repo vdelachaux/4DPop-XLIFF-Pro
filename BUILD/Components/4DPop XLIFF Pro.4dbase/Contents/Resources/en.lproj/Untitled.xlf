@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<xliff version="1.0" xmlns:d4="http://www.4d.com/d4-ns">
+
+  <file datatype="plaintext" original="Undefined" source-language="en" target-language="en">
+    <header>
+      <prop-group name="4DPop XLIFF Pro">
+        <prop prop-type="version">3.0</prop>
+      </prop-group>
+    </header>
+    <body>
+      <group resname="New Group">
+        <trans-unit id="Lnko+BfSPr81sW4sWZvdmw" resname="0">
+          <source>0</source>
+          <target>0</target>
+        </trans-unit>
+        <trans-unit id="QJ0oigQwv5eYum0XYDUWyg" resname="2">
+          <source>2</source>
+          <target>2</target>
+        </trans-unit>
+        
+        <trans-unit id="IfPuwNfyOhVRc1fnV6q+IQ" resname="10">
+          <source>103</source>
+          <target>103</target>
+        </trans-unit>
+        <trans-unit id="zSA3_clmhtH5Gx2QekG4DA" resname="1">
+          <source>1</source>
+          <target>1</target>
+        </trans-unit>
+        <trans-unit id="20" resname="String 2">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="22" resname="String 5">
+          <source/>
+          <target/>
+        </trans-unit>
+      </group>
+      <group resname="0">
+        <trans-unit id="+fXYm_51GDXqMMOoQ2C_Rg" resname="New Element 1">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="pNBvVbkp3X61fFn+sfT0Ig" resname="New Element">
+          <source/>
+          <target/>
+        </trans-unit>
+      </group>
+      <group resname="New Group 3">
+        <trans-unit id="_cG2tm3UfaOXdM3MQfFPog" resname="New Element 3">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="jtdDXN+OPLVBApfmGPR_UQ" resname="New Element 4">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="lzie0I1kJTOypeMYctMEOQ" resname="New Element 5">
+          <source/>
+          <target/>
+        </trans-unit>
+      </group>
+      <group resname="New Group 4">
+        <trans-unit id="c7PLmhhHNwMCSqStiR9P7Q" resname="w">
+          <source>w</source>
+          <target>w</target>
+        </trans-unit>
+        <trans-unit id="HHrQBuCpoPVpkikuNBOgpw" resname="New Element 7">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="HFFDbfRoZvbmlJM7BcwOoA" resname="New Element 8">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="h9v43T+meOFiI+IY8H6zqw" resname="a">
+          <source>aa</source>
+          <target>aa</target>
+        </trans-unit>
+        <trans-unit id="dXzvXADAYgCfk1pRbpD7NA" resname="test">
+          <source>test</source>
+          <target>test</target>
+        </trans-unit>
+      </group>
+      <group resname="Group 5">
+        <trans-unit id="sCswHeEgEhdCicRGRbrCgA" resname="String 1">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="K3B03TMJeLXbzdyvNjDepg" resname="String">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="sjiLLcRUiYU31AxIVjB7QQ" resname="String 3">
+          <source/>
+          <target/>
+        </trans-unit>
+        <trans-unit id="U4c0uopaO9Q6eJ2pyhtyMA" resname="String 400">
+          <source>zz</source>
+          <target>zz</target>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+
+
+
+</xliff>
