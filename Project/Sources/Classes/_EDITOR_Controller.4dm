@@ -1223,9 +1223,9 @@ Function doNewString()
 	This:C1470._HIGHLIGHTING_DUPLICATES()
 	
 	// === === === === === === === === === === === === === === === === === === === === === === === ===
-Function _searchPickerManager($e : cs:C1710.ui.evt)
+Function _searchPickerManager($e : Object)
 	
-	$e:=$e || cs:C1710.ui.evt.new()
+	$e:=cs:C1710.ui.evt.new($e)
 	
 	If ($e.dataChange)
 		
