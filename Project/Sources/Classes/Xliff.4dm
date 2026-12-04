@@ -453,7 +453,7 @@ Function parse() : cs:C1710.Xliff
 			$unit.source.value:=This:C1470.sourceValue($node)
 			$unit.source.xpath:=$unit.xpath+"/source"
 			
-			If (Not:C34(This:C1470.isReference(This:C1470.targetNode($unit))))
+			If (Not:C34(This:C1470.isReference(This:C1470.targetNode($node))))
 				
 				This:C1470.setAttribute($unit.node; "translate"; "no")
 				$unit.noTranslate:=True:C214
@@ -467,7 +467,7 @@ Function parse() : cs:C1710.Xliff
 				
 			End if 
 			
-			$node:=This:C1470.noteNode($unit)
+			$node:=This:C1470.noteNode($unit.node)
 			
 			If (Length:C16($node)>0)
 				
@@ -737,6 +737,22 @@ Function synchronize($file : 4D:C1709.File; $targetLanguage : Text)
 			End for each 
 		End for each 
 		
+		// Index of the units of the localized file by id (first one wins, like query().first()): replaces, in the loop
+		// below, one groups.query("transunits[].id = :1") per reference unit, a scan of the whole file each time
+		var $byID : Object:={}
+		
+		For each ($localizedGroup; $xliff.groups)
+			
+			For each ($item; $localizedGroup.transunits)
+				
+				If (Length:C16(String:C10($item.id))>0) && ($byID[String:C10($item.id)]=Null:C1517)
+					
+					$byID[String:C10($item.id)]:=$item
+					
+				End if 
+			End for each 
+		End for each 
+		
 		For each ($item; This:C1470.allUnits)
 			
 			If (Length:C16(String:C10($item.id))>0)
@@ -779,13 +795,8 @@ Function synchronize($file : 4D:C1709.File; $targetLanguage : Text)
 				$string:=Null:C1517
 				$oo:=Null:C1517
 				
-				$o:=$xliff.groups.query("transunits[].id = :1"; $unit.id).first()
-				
-				If ($o#Null:C1517)
-					
-					$string:=$o.transunits.query("id = :1"; $unit.id).first()
-					
-				End if 
+				// Exact match on the id (the query it replaces ignored case and diacritics; ids are generated numbers, see getUID())
+				$string:=Length:C16(String:C10($unit.id))>0 ? $byID[String:C10($unit.id)] : Null:C1517
 				
 				// Search, in the same group, for the same resname (and the same d4:includeIf) with a different ID, not used by the reference
 				$oo:=This:C1470._homonym($homonyms; $refIDs; $unit; $group.resname)
@@ -796,7 +807,15 @@ Function synchronize($file : 4D:C1709.File; $targetLanguage : Text)
 						
 						// Same string with another ID: give it the reference ID, the translation is kept
 						$xliff.setAttribute($oo.node; "id"; $unit.id)
+						
+						If ($byID[String:C10($oo.id)]#Null:C1517) && ($byID[String:C10($oo.id)].node=$oo.node)
+							
+							OB REMOVE:C1226($byID; String:C10($oo.id))
+							
+						End if 
+						
 						$oo.id:=$unit.id
+						$byID[String:C10($unit.id)]:=$oo  // lookups made later in the loop see the new id, as before
 						$oo.attributes.id:=$unit.id
 						$oo:=Null:C1517
 						
