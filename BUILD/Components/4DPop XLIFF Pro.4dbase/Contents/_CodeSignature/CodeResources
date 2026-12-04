@@ -178,7 +178,7 @@
 		</data>
 		<key>Resources/InfoPlist.strings</key>
 		<data>
-		ZPULgYMc8oRErXc9KUAwXdpVhC0=
+		0BWau76xVd+wI21kvm4jt2aRlqE=
 		</data>
 		<key>Resources/SearchPicker/search.png</key>
 		<data>
@@ -1186,7 +1186,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			EZu94rF2Jf8//iH5FsTBzS+iWM4=
+			QXu0ZHU/VHOwQuQrcbynzoPzm9M=
 			</data>
 			<key>requirement</key>
 			<string>identifier "4DPop XLIFF Pro.4DZ" and anchor apple generic and certificate leaf[subject.CN] = "Apple Development: Vincent de Lachaux (99U8H5L528)" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */</string>
@@ -1195,11 +1195,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			co9g48oW+VsTDngDfHKMVWASzlA=
+			xWWjZ6jlKmMJyt2xMszztlFJtA4=
 			</data>
 			<key>hash2</key>
 			<data>
-			/2+hj1xcJpTevxPT2APscC6AccUMvuH789RlygTBjCM=
+			6+vgob995dyMcyqmRaCsFA7g46g/Q4S8vRywBf17T5w=
 			</data>
 		</dict>
 		<key>Resources/4DPop xliff/collection.group</key>
@@ -1679,11 +1679,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			ZPULgYMc8oRErXc9KUAwXdpVhC0=
+			0BWau76xVd+wI21kvm4jt2aRlqE=
 			</data>
 			<key>hash2</key>
 			<data>
-			PjnvLYavEzmHU2WQ9Ht3zroojMFg8cXihGJtUR4tOlA=
+			iOzIXoiVXmJ1vA6bDc0qM2OsAHV9dMF2QiduuJ4F1Ts=
 			</data>
 		</dict>
 		<key>Resources/SearchPicker/search.png</key>

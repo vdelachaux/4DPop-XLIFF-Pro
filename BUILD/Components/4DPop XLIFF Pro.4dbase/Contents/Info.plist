@@ -10,7 +10,7 @@
     <key>CFBundleGetInfoString</key>
     <string>21.2</string>
     <key>CFBundleLongVersionString</key>
-    <string>21.2 (115)</string>
+    <string>21.2 (117)</string>
     <key>CFBundleName</key>
     <string>4DPop XLIFF Pro</string>
     <key>CFBundleDevelopmentRegion</key>
@@ -18,7 +18,7 @@
     <key>CFBundleDisplayName</key>
     <string>4DPop XLIFF Pro</string>
     <key>CFBundleVersion</key>
-    <string>116</string>
+    <string>118</string>
     <key>CFBundleShortVersionString</key>
     <string>21.2</string>
     <key>CFBundleExecutable</key>
