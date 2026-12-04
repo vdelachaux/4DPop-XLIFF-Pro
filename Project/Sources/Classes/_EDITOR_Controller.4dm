@@ -233,6 +233,11 @@ Function handleEvents($e : cs:C1710.ui.evt)
 				This:C1470.form.update()
 				
 				//______________________________________________________
+			: ($e.code=On Clicked:K2:4)
+				
+				// doSearch() posts a click on the found cell; it may arrive here with no objectName
+				
+				//______________________________________________________
 			Else 
 				
 				ASSERT:C1129(False:C215; "Is the event \""+$e.description+"\" needed to be activated?")
@@ -1223,9 +1228,9 @@ Function doNewString()
 	This:C1470._HIGHLIGHTING_DUPLICATES()
 	
 	// === === === === === === === === === === === === === === === === === === === === === === === ===
-Function _searchPickerManager($e : cs:C1710.ui.evt)
+Function _searchPickerManager($e : Object)
 	
-	$e:=$e || cs:C1710.ui.evt.new()
+	$e:=cs:C1710.ui.evt.new($e)
 	
 	If ($e.dataChange)
 		
